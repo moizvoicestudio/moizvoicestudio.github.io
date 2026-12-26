@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /moiz-voice-studio/
+
+Sitemap: https://moizvoicestudio.github.io/sitemap.xml
+
+
+

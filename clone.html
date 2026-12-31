@@ -295,16 +295,24 @@ body{padding-left:264px}
 </div></section>
 <section><div class="wrap"><div class="clone-card">
 <h3 style="margin:0 0 6px;font-size:1.3rem">🧬 Voice Clone <span style="font-size:.75rem;background:linear-gradient(90deg,var(--acc),var(--acc-2));color:#fff;padding:3px 10px;border-radius:99px;vertical-align:middle">FREE</span></h3>
-<p style="color:var(--muted);margin:0 0 18px">Clone your own voice from a 10–30 second sample — free. Upload a sample or record one here to preview it, then use the free extension to generate full scripts in your cloned voice and download them, unlimited.</p>
+<p style="color:var(--muted);margin:0 0 18px">Clone your own voice from a 10–30 second sample — free, right here on the website. Upload or record a sample, write your script, and generate + download in your cloned voice.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
 <label class="btn btn-ghost" for="cloneFile" style="cursor:pointer">⬆ Upload voice sample</label>
 <input type="file" id="cloneFile" accept="audio/*" hidden>
 <button class="btn btn-ghost" id="cloneRecordBtn" type="button">● Record sample</button>
-<button class="btn btn-primary" id="cloneGenerateBtn" type="button">Generate with my cloned voice — Free</button>
 </div>
 <audio id="clonePreview" controls style="display:none;width:100%;margin-top:14px"></audio>
+<label for="cloneText" style="display:block;margin:18px 0 8px;font-weight:700">Script — what should your cloned voice say?</label>
+<textarea id="cloneText" rows="5" maxlength="3000" placeholder="Type or paste your script here (max 3000 characters)…" style="width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;font:inherit;resize:vertical"></textarea>
+<label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;cursor:pointer;color:var(--muted)">
+<input type="checkbox" id="cloneConsent" style="margin-top:3px">
+<span>This is my own voice, or I have explicit permission to clone it.</span>
+</label>
+<button class="btn btn-primary" id="cloneGenerateBtn" type="button">Generate with my cloned voice — Free</button>
+<audio id="cloneResult" controls style="display:none;width:100%;margin-top:16px"></audio>
+<div style="margin-top:12px"><a class="btn btn-ghost" id="cloneDownload" href="#" download="moiz-cloned-voice.mp3" style="display:none">⬇ Download MP3</a></div>
 <div class="status-line" id="cloneStatus" role="status"></div>
-<p class="studio-note">Only clone your own voice, or a voice you have explicit permission to use.</p>
+<p class="studio-note">Only clone your own voice, or a voice you have explicit permission to use. Your sample is used only to create a temporary private voice for this generation, then deleted.</p>
 </div></div></section>
 <!-- Advertisement area: kept clearly separated from buttons/content to avoid accidental clicks.
      Auto ads may fill this space; or paste a manual AdSense ad unit code inside .ad-box. -->
@@ -408,10 +416,14 @@ var clonePreview=document.getElementById("clonePreview");
 var cloneStatus=document.getElementById("cloneStatus");
 var cloneRecordBtn=document.getElementById("cloneRecordBtn");
 function cloneMsg(m){cloneStatus.textContent=m||"";}
-var hasSample=false;
+/* Secure backend (Cloudflare Worker). The Fish Audio API key lives ONLY on
+   that backend as a secret — it is never in this page. After deploying the
+   backend, put its URL here, e.g. "https://moiz-voice-clone.<account>.workers.dev" */
+var CLONE_BACKEND_URL="https://moiz-voice-studio.bebhejeoejsjeheh.workers.dev";
+var sampleBlob=null,sampleName="reference.wav";
 cloneFile.addEventListener("change",function(){
 var f=cloneFile.files&&cloneFile.files[0]; if(!f)return;
-hasSample=true; clonePreview.src=URL.createObjectURL(f); clonePreview.style.display="block";
+sampleBlob=f; sampleName=f.name||"reference.wav"; clonePreview.src=URL.createObjectURL(f); clonePreview.style.display="block";
 cloneMsg("Sample ready: "+f.name+". Press play to preview, then press Generate \u2014 voice cloning is free.");
 });
 var recorder=null,recChunks=[];
@@ -423,7 +435,7 @@ recChunks=[]; recorder=new MediaRecorder(stream);
 recorder.ondataavailable=function(e){if(e.data.size)recChunks.push(e.data);};
 recorder.onstop=function(){
 stream.getTracks().forEach(function(t){t.stop();});
-hasSample=true; clonePreview.src=URL.createObjectURL(new Blob(recChunks,{type:recorder.mimeType||"audio/webm"}));
+sampleBlob=new Blob(recChunks,{type:recorder.mimeType||"audio/webm"}); sampleName="reference.webm"; clonePreview.src=URL.createObjectURL(sampleBlob);
 clonePreview.style.display="block"; cloneRecordBtn.textContent="● Record sample";
 cloneMsg("Sample recorded. Press play to preview, then press Generate \u2014 voice cloning is free.");
 };
@@ -431,10 +443,51 @@ recorder.start(); cloneRecordBtn.textContent="■ Stop recording";
 cloneMsg("Recording… speak naturally for 10–30 seconds, then press Stop.");
 }).catch(function(){cloneMsg("Microphone permission was not given — you can upload a sample instead.");});
 });
-document.getElementById("cloneGenerateBtn").addEventListener("click",function(){
-if(!hasSample){cloneMsg("First upload or record a 10\u201330 second sample of your voice above.");return;}
-cloneMsg("Voice cloning is free: the free extension is downloading now. Unzip it, load it in Chrome (steps below), add this sample there, and generate + download in your cloned voice \u2014 unlimited, no plan or license key.");
-var a=document.createElement("a"); a.href="MoizVoiceStudio.zip"; a.download=""; document.body.appendChild(a); a.click(); a.remove();
+var cloneBtn=document.getElementById("cloneGenerateBtn");
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+async function backendJson(path,opts){
+var res=await fetch(CLONE_BACKEND_URL+path,opts);
+var data=await res.json().catch(function(){return{};});
+if(!res.ok)throw new Error(data.error||("Backend error (HTTP "+res.status+")"));
+return data;
+}
+cloneBtn.addEventListener("click",async function(){
+var text=document.getElementById("cloneText").value.trim();
+if(!sampleBlob){cloneMsg("First upload or record a 10\u201330 second sample of your voice above.");return;}
+if(!text){cloneMsg("Write your script in the box above first.");return;}
+if(!document.getElementById("cloneConsent").checked){cloneMsg("Please tick the box confirming this is your own voice (or you have permission).");return;}
+if(!CLONE_BACKEND_URL){cloneMsg("Voice cloning backend is being set up \u2014 please try again soon. The free extension below also clones your voice.");return;}
+cloneBtn.disabled=true;
+try{
+cloneMsg("Cloning your voice securely\u2026");
+var form=new FormData();
+form.append("sample",sampleBlob,sampleName);
+form.append("consent","yes");
+var created=await backendJson("/api/clone",{method:"POST",body:form});
+var token=created.token,state=created.state;
+var deadline=Date.now()+240000;
+while(state!=="trained"){
+if(state==="failed")throw new Error("Could not clone from this sample. Use a cleaner 10\u201330 second clip.");
+if(Date.now()>deadline)throw new Error("Voice preparation timed out. Please try again.");
+cloneMsg("Preparing your cloned voice\u2026");
+await sleep(2000);
+state=(await backendJson("/api/status?token="+encodeURIComponent(token))).state;
+}
+cloneMsg("Generating your script in your cloned voice\u2026");
+var res=await fetch(CLONE_BACKEND_URL+"/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:token,text:text})});
+if(!res.ok){var d=await res.json().catch(function(){return{};});throw new Error(d.error||("Generation failed (HTTP "+res.status+")"));}
+var blob=await res.blob();
+var url=URL.createObjectURL(blob);
+var result=document.getElementById("cloneResult");
+result.src=url; result.style.display="block";
+var dl=document.getElementById("cloneDownload");
+dl.href=url; dl.style.display="inline-block";
+cloneMsg("Done \u2014 press play to listen, or download the MP3. Free and unlimited.");
+}catch(e){
+cloneMsg(e.message||"Something went wrong. Please try again.");
+}finally{
+cloneBtn.disabled=false;
+}
 });
 })();
 </script>

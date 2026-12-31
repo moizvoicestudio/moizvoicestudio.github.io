@@ -126,15 +126,6 @@ p.lead{color:var(--muted);text-align:center;max-width:620px;margin:0 auto;font-s
 .plan li.no::before{content:"—";color:var(--faint)}
 .plan .btn{width:100%}
 .pricing-note{text-align:center;color:var(--faint);font-size:.88rem;margin-top:22px}
-.ext-card{margin-top:44px;background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius-lg);padding:36px;display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}
-.ext-card h3{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
-.ext-card p{color:var(--muted);font-size:.98rem}
-.ext-steps{list-style:none;display:flex;flex-direction:column;gap:14px}
-.ext-steps li{display:flex;gap:13px;align-items:flex-start;color:var(--muted);font-size:.95rem}
-.ext-steps .n{width:26px;height:26px;border-radius:50%;background:rgba(124,92,255,.16);color:#b7a6ff;font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-.ext-steps code{background:#0d0d14;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.85em;color:var(--acc-2)}
-.ext-actions{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.ext-meta{color:var(--faint);font-size:.84rem}
 .faq{max-width:760px;margin:44px auto 0;display:flex;flex-direction:column;gap:12px}
 .faq details{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:20px 24px}
 .faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
@@ -155,7 +146,6 @@ footer{margin-top:90px;border-top:1px solid var(--line-soft);padding:44px 0 36px
 @media(max-width:900px){
   .grid-3,.pricing-grid{grid-template-columns:1fr}
   .controls{grid-template-columns:1fr}
-  .ext-card{grid-template-columns:1fr;padding:28px}
   .nav-links{display:none}
   .hero{padding-top:52px}
   .plan.popular{order:-1}
@@ -215,7 +205,7 @@ header{background:rgba(7,7,12,.66);backdrop-filter:blur(20px) saturate(1.4);-web
 .app-tabs a:hover{color:var(--text);background:rgba(255,255,255,.06)}
 .app-tabs a.on{background:linear-gradient(135deg,#8b5cf6,#4f46e5);color:#fff;box-shadow:0 8px 24px rgba(139,92,246,.42)}
 /* cards & studio */
-.card,.plan,.ext-card,.faq details{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border-color:rgba(255,255,255,.07);position:relative}
+.card,.plan,.faq details{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border-color:rgba(255,255,255,.07);position:relative}
 .card::before,.plan::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.55),transparent);border-radius:99px}
 .card:hover{border-color:rgba(139,92,246,.45);box-shadow:0 22px 50px rgba(0,0,0,.45)}
 .card .icon{background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(34,211,238,.16));border:1px solid rgba(139,92,246,.3)}
@@ -243,7 +233,6 @@ body{padding-left:264px}
 .side-nav a .ic{width:24px;text-align:center;font-size:1.12rem;flex-shrink:0}
 .side-nav a:hover{color:var(--text);background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08);transform:translateX(2px)}
 .side-nav a.active{color:#fff;background:linear-gradient(135deg,rgba(139,92,246,.95),rgba(79,70,229,.95));border-color:rgba(167,139,250,.65);box-shadow:0 12px 30px rgba(139,92,246,.38)}
-.side-download{width:100%;margin-top:22px;padding:15px 16px;border-radius:14px;font-size:.98rem}
 .side-note{margin-top:auto;padding:18px 10px 0;color:var(--faint);font-size:.86rem;line-height:1.55}
 .side-note strong{color:#c4b5fd}
 @media(max-width:900px){
@@ -252,14 +241,13 @@ body{padding-left:264px}
   .sidebar .brand{flex:1;min-width:0;font-size:1.02rem;padding:0;border-bottom:none}
   .sidebar .brand img{width:36px;height:36px;border-radius:10px}
   .side-label,.side-note{display:none}
-  .side-download{order:2;width:auto;margin:0;padding:10px 14px;font-size:.86rem;white-space:nowrap}
   .side-nav{order:3;width:100%;flex-direction:row;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .side-nav::-webkit-scrollbar{display:none}
   .side-nav a{white-space:nowrap;padding:10px 14px;font-size:.93rem;border-radius:999px;background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.07)}
   .side-nav a:hover{transform:none}
   .side-nav a .ic{width:auto;font-size:1rem}
 }
-@media(max-width:520px){.sidebar .brand span.brand-name{max-width:150px}.side-download{padding:9px 11px;font-size:.8rem}}
+@media(max-width:520px){.sidebar .brand span.brand-name{max-width:150px}}
 /* Corner sticky ad: desktop only, inside the reserved sidebar corner (never covers content/buttons) */
 .corner-ad{margin-top:16px;border:1px dashed var(--line);border-radius:12px;padding:10px 12px 12px;background:rgba(255,255,255,.02);position:relative;flex-shrink:0}
 .corner-ad .ca-label{display:block;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px;padding-right:30px}
@@ -275,7 +263,6 @@ body{padding-left:264px}
 <a class="brand" href="index.html"><img src="logo.png" alt="Moiz Voice Studio logo"><span class="brand-name">Moiz Voice Studio<span class="dot">.</span></span></a>
 <div class="side-label">Menu</div>
 <nav class="side-nav"><a href="index.html"><span class="ic" aria-hidden="true">🏠</span>Home</a><a href="index.html#free-voice"><span class="ic" aria-hidden="true">🎁</span>Free Voice</a><a href="generate.html"><span class="ic" aria-hidden="true">🎙️</span>Generate Voice</a><a href="clone.html" class="active"><span class="ic" aria-hidden="true">🧬</span>Voice Clone</a><a href="packages.html"><span class="ic" aria-hidden="true">✨</span>Free Plan</a><a href="blog/"><span class="ic" aria-hidden="true">📝</span>Blog</a></nav>
-<a class="btn btn-primary side-download" href="MoizVoiceStudio.zip" download>⬇ Download Extension</a>
 <p class="side-note"><strong>Everything is free</strong> — voice cloning, all voices &amp; unlimited downloads. No plan, no card.</p>
 <!-- Corner sticky ad (desktop): small, in the reserved sidebar corner so it never covers
      content or buttons, with a close button. Paste a manual AdSense display ad unit code
@@ -291,7 +278,7 @@ body{padding-left:264px}
 <section class="page-hero"><div class="wrap">
 <span class="pill"><span class="pulse"></span> 100% free — voice cloning included</span>
 <h1>Clone <span class="grad">your own voice</span></h1>
-<p class="sub">Upload or record a 10–30 second sample to preview it here, then generate in your cloned voice with the free Chrome extension. Voice cloning, all voices and unlimited downloads are free — no plan, no license key, no card.</p>
+<p class="sub">Upload or record a 10–30 second sample to preview it here, then generate in your cloned voice right here on the website. Voice cloning, all voices and unlimited downloads are free — no plan, no license key, no card.</p>
 </div></section>
 <section><div class="wrap"><div class="clone-card">
 <h3 style="margin:0 0 6px;font-size:1.3rem">🧬 Voice Clone <span style="font-size:.75rem;background:linear-gradient(90deg,var(--acc),var(--acc-2));color:#fff;padding:3px 10px;border-radius:99px;vertical-align:middle">FREE</span></h3>
@@ -322,45 +309,20 @@ body{padding-left:264px}
 <h2 class="title">Your voice, narrating anything</h2>
 <div class="grid grid-3">
 <div class="card"><div class="step-num">1</div><h3>Give a sample</h3><p>Upload or record 10–30 seconds of your natural speaking voice.</p></div>
-<div class="card"><div class="step-num">2</div><h3>Download the free extension</h3><p>Voice cloning, all voices and unlimited downloads are free in the extension — no payment and no license key. <a href="packages.html" style="color:var(--acc-2);font-weight:600">See what is included →</a></p></div>
-<div class="card"><div class="step-num">3</div><h3>Generate &amp; download</h3><p>Narrate full scripts in your cloned voice with the free Chrome extension and download studio-quality audio, unlimited.</p></div>
+<div class="card"><div class="step-num">2</div><h3>Write your script</h3><p>Type or paste your script right here on the website — voice cloning, all voices and unlimited downloads are free, with no payment and no license key. <a href="packages.html" style="color:var(--acc-2);font-weight:600">See what is included →</a></p></div>
+<div class="card"><div class="step-num">3</div><h3>Generate &amp; download</h3><p>Narrate full scripts in your cloned voice right here on the website and download studio-quality audio, unlimited.</p></div>
 </div>
-<div class="hero-actions"><a class="btn btn-primary" href="MoizVoiceStudio.zip" download>⬇ Download Free Extension</a><a class="btn btn-ghost" href="generate.html">🎙️ Generate Voice — Free</a></div>
+<div class="hero-actions"><a class="btn btn-ghost" href="generate.html">🎙️ Generate Voice — Free</a></div>
 </div></section>
-
-<section class="block" id="extension">
-    <div class="wrap">
-      <div class="eyebrow">Chrome extension</div>
-      <h2 class="title">Want your own cloned voice?</h2>
-      <p class="lead">Voice cloning and all voices are free in the Moiz Voice Studio Chrome extension. Install it once — no payment and no license key — and narrate anything in your own voice.</p>
-
-      <div class="ext-card">
-        <div>
-          <h3>Moiz Voice Studio for Chrome</h3>
-          <p>Clone your voice from a 10–30 second sample, generate long scripts with all voices, save your favourite voices, and download studio-quality MP3 or WAV — free and unlimited, all from your browser toolbar.</p>
-          <div class="ext-actions">
-            <a class="btn btn-primary" href="MoizVoiceStudio.zip" download>⬇ Download the extension</a>
-            <span class="ext-meta">Free download · Chrome &amp; Edge · v1.25.0</span>
-          </div>
-        </div>
-        <ol class="ext-steps">
-          <li><span class="n">1</span><span>Download the extension and <strong>unzip</strong> the file.</span></li>
-          <li><span class="n">2</span><span>Open <code>chrome://extensions</code> in Chrome and turn on <strong>Developer mode</strong> (top right).</span></li>
-          <li><span class="n">3</span><span>Click <strong>Load unpacked</strong> and select the unzipped folder. Done — Moiz Voice Studio appears in your toolbar.</span></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="faq">
+<section class="block" id="faq">
     <div class="wrap">
       <div class="eyebrow">FAQ</div>
       <h2 class="title">Questions, answered</h2>
       <div class="faq">
         <details><summary>Is it really free?</summary><p>Yes — everything is free: voice cloning, all voices, unlimited generation and unlimited downloads. No sign-up, no card, no paid plan and no license key.</p></details>
-        <details><summary>What is included for free?</summary><p>Voice cloning from a 10–30 second sample, all voices in 100+ languages, unlimited script length, speed &amp; pitch control, unlimited MP3 downloads, and the free Chrome extension.</p></details>
-        <details><summary>How does voice cloning work?</summary><p>With the free Chrome extension, record or upload a 10–30 second sample of your voice. It builds a private voice model that can then narrate your scripts in your own voice — free, with unlimited downloads.</p></details>
-        <details><summary>Which languages are supported?</summary><p>Over 100 languages, including Urdu, Hindi, English, Spanish and Arabic. The exact voices available on this page depend on your browser; the extension adds more voices on top — all free.</p></details>
+        <details><summary>What is included for free?</summary><p>Voice cloning from a 10–30 second sample, all voices in 100+ languages, unlimited script length, speed &amp; pitch control, unlimited MP3 downloads.</p></details>
+        <details><summary>How does voice cloning work?</summary><p>Right here on the website, record or upload a 10–30 second sample of your voice. It builds a private voice model that can then narrate your scripts in your own voice — free, with unlimited downloads.</p></details>
+        <details><summary>Which languages are supported?</summary><p>Over 100 languages, including Urdu, Hindi, English, Spanish and Arabic. All voices are free, right here on the website.</p></details>
         <details><summary>Can I use the voices in my YouTube videos?</summary><p>Yes — voices you generate for your own content are yours to publish. Just make sure any voice you clone is your own, or one you have clear permission to use.</p></details>
         <details><summary>Why are there ads on the website?</summary><p>Ads help keep Moiz Voice Studio free for everyone, so there is no paid plan. Every feature stays free whether you click an ad or not.</p></details>
       </div>
@@ -389,7 +351,6 @@ body{padding-left:264px}
           <a href="index.html#features">Features</a>
           <a href="packages.html">Free Plan</a>
           <a href="blog/">Blog</a>
-          <a href="MoizVoiceStudio.zip" download>Download Extension</a>
         </div>
         <div>
           <h4>Support</h4>
@@ -456,7 +417,7 @@ var text=document.getElementById("cloneText").value.trim();
 if(!sampleBlob){cloneMsg("First upload or record a 10\u201330 second sample of your voice above.");return;}
 if(!text){cloneMsg("Write your script in the box above first.");return;}
 if(!document.getElementById("cloneConsent").checked){cloneMsg("Please tick the box confirming this is your own voice (or you have permission).");return;}
-if(!CLONE_BACKEND_URL){cloneMsg("Voice cloning backend is being set up \u2014 please try again soon. The free extension below also clones your voice.");return;}
+if(!CLONE_BACKEND_URL){cloneMsg("Voice cloning backend is being set up \u2014 please try again soon.");return;}
 cloneBtn.disabled=true;
 try{
 cloneMsg("Cloning your voice securely\u2026");

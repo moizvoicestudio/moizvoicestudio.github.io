@@ -276,6 +276,7 @@ body{padding-left:264px}
         <div class="studio-body">
           <label for="script">Your script</label>
           <textarea id="script" placeholder="Type or paste your script here… For example: Welcome to my channel. Today we are going to hear a story you will never forget."></textarea>
+          <p class="studio-note" id="langHint" style="margin:8px 0 0;text-align:left">Write your script in the same language as the voice you select. For an Urdu voice, write in Urdu script; for a Hindi voice, write in Hindi script.</p>
           <div class="script-meta">
             <span class="sample-links">Try a sample:
               <button type="button" data-sample="en">English</button> ·
@@ -445,7 +446,7 @@ body{padding-left:264px}
     { id: "es-MX-DaliaNeural",       name: "Dalia",       gender: "Female", lang: "es-MX", group: "Spanish (Mexico)" }
   ];
   function selectedVoice(){
-    return VOICES.filter(function(v){ return v.id === voiceEl.value; })[0] || VOICES[0];
+    return VOICES.filter(function(v){ return v.name === voiceEl.value; })[0] || VOICES[0];
   }
   (function populateVoices(){
     voiceEl.innerHTML = "";
@@ -458,12 +459,22 @@ body{padding-left:264px}
         voiceEl.appendChild(og);
       }
       var opt = document.createElement("option");
-      opt.value = v.id;
+      opt.value = v.name;
       opt.textContent = v.name + " — " + v.gender + " (" + v.lang + ")";
       groups[v.group].appendChild(opt);
     });
-    voiceEl.value = "en-US-AriaNeural";
+    voiceEl.value = "Aria";
   })();
+
+  var langHint = document.getElementById("langHint");
+  function renderLangHint(){
+    var v = selectedVoice();
+    var langName = v.group.replace(" (Mexico)", "");
+    var scriptName = {Urdu:"Urdu script (اردو)", Hindi:"Hindi script (हिन्दी)", Arabic:"Arabic script (العربية)", English:"English", Spanish:"Spanish"}[langName] || langName;
+    langHint.textContent = "Write your script in the same language as the voice you select. For the " + v.name + " (" + langName + ") voice, write your script in " + scriptName + ".";
+  }
+  voiceEl.addEventListener("change", renderLangHint);
+  renderLangHint();
 
   /* ---------- character counter ---------- */
   function renderCount(){
@@ -484,7 +495,7 @@ body{padding-left:264px}
       var sampleLang = btn.getAttribute("data-sample");
       scriptEl.value = SAMPLES[sampleLang] || "";
       var match = VOICES.filter(function(v){ return v.lang.split("-")[0] === sampleLang; })[0];
-      if (match) voiceEl.value = match.id;
+      if (match) { voiceEl.value = match.name; renderLangHint(); }
       renderCount(); scriptEl.focus();
     });
   });

@@ -255,7 +255,7 @@ body{padding-left:264px}
 <aside class="sidebar" aria-label="Main menu">
 <a class="brand" href="index.html"><img src="logo.png" alt="Moiz Voice Studio logo"><span class="brand-name">Moiz Voice Studio<span class="dot">.</span></span></a>
 <div class="side-label">Menu</div>
-<nav class="side-nav"><a href="index.html"><span class="ic" aria-hidden="true">🏠</span>Home</a><a href="index.html#free-voice"><span class="ic" aria-hidden="true">🎁</span>Free Voice</a><a href="generate.html" class="active"><span class="ic" aria-hidden="true">🎙️</span>Generate Voice</a><a href="clone.html"><span class="ic" aria-hidden="true">🧬</span>Voice Clone</a><a href="packages.html"><span class="ic" aria-hidden="true">✨</span>Free Plan</a><a href="blog/"><span class="ic" aria-hidden="true">📝</span>Blog</a><a href="about.html"><span class="ic" aria-hidden="true">ℹ️</span>About</a><a href="contact.html"><span class="ic" aria-hidden="true">✉️</span>Contact</a></nav>
+<nav class="side-nav"><a href="index.html"><span class="ic" aria-hidden="true">🏠</span>Home</a><a href="index.html#try-tool"><span class="ic" aria-hidden="true">🎁</span>Free Voice</a><a href="generate.html" class="active"><span class="ic" aria-hidden="true">🎙️</span>Generate Voice</a><a href="clone.html"><span class="ic" aria-hidden="true">🧬</span>Voice Clone</a><a href="packages.html"><span class="ic" aria-hidden="true">✨</span>Free Plan</a><a href="blog/"><span class="ic" aria-hidden="true">📝</span>Blog</a><a href="about.html"><span class="ic" aria-hidden="true">ℹ️</span>About</a><a href="contact.html"><span class="ic" aria-hidden="true">✉️</span>Contact</a></nav>
 <p class="side-note"><strong>Everything is free</strong> — voice cloning, available voices &amp; free downloads. No plan, no card.</p>
 </aside>
 <main>
@@ -330,7 +330,7 @@ body{padding-left:264px}
   </section>
 </main>
 
-<a href="https://chat.whatsapp.com/DYNfXhI3alq6x3UfosmEz3" target="_blank" rel="noopener" aria-label="Join our WhatsApp group" style="position:fixed;right:20px;bottom:104px;z-index:60;background:#25D366;color:#fff;font-weight:700;padding:14px 20px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif">💬 WhatsApp Group</a>
+<style>.wa-float{position:fixed;right:16px;bottom:16px;z-index:60;background:#25D366;color:#fff;font-weight:700;font-size:14px;line-height:1;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif}body{padding-bottom:80px}@media(max-width:700px){.wa-float{right:12px;bottom:12px;padding:12px}.wa-float .wa-label{display:none}}</style><a class="wa-float" href="https://chat.whatsapp.com/DYNfXhI3alq6x3UfosmEz3" target="_blank" rel="noopener" aria-label="Join our WhatsApp group">💬 <span class="wa-label">WhatsApp Group</span></a>
 <footer>
   <div class="wrap">
     <div class="foot">
@@ -361,7 +361,7 @@ body{padding-left:264px}
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Moiz Voice Studio. All rights reserved.</span>
+      <span>© <span class="yr">2027</span> Moiz Voice Studio. All rights reserved.<script>document.currentScript.previousElementSibling.textContent=new Date().getFullYear();</script></span>
       <span>Made for creators, everywhere.</span>
     </div>
   </div>
@@ -424,9 +424,25 @@ body{padding-left:264px}
     try { return new Intl.DisplayNames(["en"], {type:"language"}).of(code) || code; }
     catch(e){ return code; }
   }
+  var voiceLoadTimer = null;
+  function showNoVoices(){
+    voiceEl.innerHTML = "<option value=''>No voices found in this browser</option>";
+    setStatus("No voice is available in this browser right now. Try Chrome, Edge, or Safari, or add a voice in your device speech settings.", true);
+  }
   function loadVoices(){
     voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
-    if (!voices.length) return;
+    if (!voices.length){
+      // Voices often arrive a moment after page load; only show the
+      // "no voices" message if the list is still empty after a short wait.
+      if (!voiceLoadTimer){
+        voiceLoadTimer = setTimeout(function(){
+          voiceLoadTimer = null;
+          if (window.speechSynthesis && speechSynthesis.getVoices().length) loadVoices();
+          else showNoVoices();
+        }, 1500);
+      }
+      return;
+    }
     var groups = {};
     voices.forEach(function(v, i){
       var base = (v.lang || "und").split("-")[0].toLowerCase();
@@ -453,12 +469,14 @@ body{padding-left:264px}
     // sensible default: first English voice, else first voice
     var def = voices.findIndex(function(v){ return /^en/i.test(v.lang); });
     voiceEl.value = String(def >= 0 ? def : 0);
+    if (!speaking) setStatus("");
   }
   if (window.speechSynthesis){
     loadVoices();
     speechSynthesis.onvoiceschanged = loadVoices;
   } else {
     voiceEl.innerHTML = "<option value=''>Voice not supported in this browser</option>";
+    setStatus("Voice generation is not supported in this browser. Try Chrome, Edge, or Safari.", true);
   }
 
   /* ---------- character counter ---------- */
@@ -524,6 +542,10 @@ body{padding-left:264px}
     if (!window.speechSynthesis){
       setStatus("Voice generation needs Chrome or Edge. Please open this page there.", true);
       return;
+    }
+    if (!voices.length){
+      loadVoices();
+      if (!voices.length){ showNoVoices(); return; }
     }
 
     var voice = voices[Number(voiceEl.value)] || null;

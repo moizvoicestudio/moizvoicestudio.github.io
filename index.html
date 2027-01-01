@@ -266,7 +266,7 @@ body{padding-left:264px}
 <aside class="sidebar" aria-label="Main menu">
 <a class="brand" href="index.html"><img src="logo.png" alt="Moiz Voice Studio logo"><span class="brand-name">Moiz Voice Studio<span class="dot">.</span></span></a>
 <div class="side-label">Menu</div>
-<nav class="side-nav"><a href="index.html" class="active"><span class="ic" aria-hidden="true">🏠</span>Home</a><a href="index.html#free-voice"><span class="ic" aria-hidden="true">🎁</span>Free Voice</a><a href="generate.html"><span class="ic" aria-hidden="true">🎙️</span>Generate Voice</a><a href="clone.html"><span class="ic" aria-hidden="true">🧬</span>Voice Clone</a><a href="packages.html"><span class="ic" aria-hidden="true">✨</span>Free Plan</a><a href="languages/"><span class="ic" aria-hidden="true">🌍</span>Languages</a><a href="blog/"><span class="ic" aria-hidden="true">📝</span>Blog</a><a href="about.html"><span class="ic" aria-hidden="true">ℹ️</span>About</a><a href="contact.html"><span class="ic" aria-hidden="true">✉️</span>Contact</a></nav>
+<nav class="side-nav"><a href="index.html" class="active"><span class="ic" aria-hidden="true">🏠</span>Home</a><a href="index.html#try-tool"><span class="ic" aria-hidden="true">🎁</span>Free Voice</a><a href="generate.html"><span class="ic" aria-hidden="true">🎙️</span>Generate Voice</a><a href="clone.html"><span class="ic" aria-hidden="true">🧬</span>Voice Clone</a><a href="packages.html"><span class="ic" aria-hidden="true">✨</span>Free Plan</a><a href="languages/"><span class="ic" aria-hidden="true">🌍</span>Languages</a><a href="blog/"><span class="ic" aria-hidden="true">📝</span>Blog</a><a href="about.html"><span class="ic" aria-hidden="true">ℹ️</span>About</a><a href="contact.html"><span class="ic" aria-hidden="true">✉️</span>Contact</a></nav>
 <p class="side-note"><strong>Everything is free</strong> — voice cloning, available voices &amp; free downloads. No plan, no card.</p>
 </aside>
 <main>
@@ -290,7 +290,7 @@ body{padding-left:264px}
 
 
   <!-- ================= TOOL FIRST ================= -->
-  <section class="block" id="try-tool"><div class="wrap"><div class="free-voice-card">
+  <section class="block" id="try-tool" style="scroll-margin-top:24px"><div class="wrap"><div class="free-voice-card">
     <h2>Try the voice tool <span class="grad">right now</span></h2>
     <p class="lead">Type a line, pick a voice available on your device, and press play. No sign-up. For MP3 download, speed and pitch control, open the full generator.</p>
     <label for="home-text" style="display:block;text-align:left;font-weight:700;margin:18px 0 8px">Your script</label>
@@ -302,7 +302,7 @@ body{padding-left:264px}
     <a class="btn btn-ghost" href="generate.html">Open full generator + MP3 download</a>
     <p class="free-note">Available voices and languages depend on your browser and device. Prefer a language page? <a href="languages/urdu.html">Urdu</a> · <a href="languages/hindi.html">Hindi</a> · <a href="languages/english.html">English</a> · <a href="languages/arabic.html">Arabic</a> · <a href="languages/spanish.html">Spanish</a></p>
   </div></div></section>
-  <script>var HV=[];function hload(){if(!('speechSynthesis' in window))return;HV=speechSynthesis.getVoices();var s=document.getElementById('home-voice');s.innerHTML=HV.length?HV.map(function(v,i){return '<option value="'+i+'">'+v.name+' ('+v.lang+')</option>'}).join(''):'<option value="">No voices found in this browser</option>'}hload();if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=hload;document.getElementById('home-play').onclick=function(){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(document.getElementById('home-text').value);var i=document.getElementById('home-voice').value;if(HV[i]){u.voice=HV[i];u.lang=HV[i].lang}speechSynthesis.speak(u)};document.getElementById('home-stop').onclick=function(){if('speechSynthesis' in window)speechSynthesis.cancel()};</script>
+  <script>var HV=[];function hload(){if(!('speechSynthesis' in window)){document.getElementById('home-voice').innerHTML='<option value="">Voice not supported in this browser</option>';return}HV=speechSynthesis.getVoices();var s=document.getElementById('home-voice');s.innerHTML=HV.length?HV.map(function(v,i){return '<option value="'+i+'">'+v.name+' ('+v.lang+')</option>'}).join(''):'<option value="">No voices found in this browser</option>'}hload();if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=hload;document.getElementById('home-play').onclick=function(){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(document.getElementById('home-text').value);var i=document.getElementById('home-voice').value;if(HV[i]){u.voice=HV[i];u.lang=HV[i].lang}speechSynthesis.speak(u)};document.getElementById('home-stop').onclick=function(){if('speechSynthesis' in window)speechSynthesis.cancel()};</script>
 
   <!-- ================= FREE VOICE ================= -->
   <section class="block" id="free-voice">
@@ -385,7 +385,7 @@ body{padding-left:264px}
   </section>
 </main>
 
-<a href="https://chat.whatsapp.com/DYNfXhI3alq6x3UfosmEz3" target="_blank" rel="noopener" aria-label="Join our WhatsApp group" style="position:fixed;right:20px;bottom:104px;z-index:60;background:#25D366;color:#fff;font-weight:700;padding:14px 20px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif">💬 WhatsApp Group</a>
+<style>.wa-float{position:fixed;right:16px;bottom:16px;z-index:60;background:#25D366;color:#fff;font-weight:700;font-size:14px;line-height:1;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif}body{padding-bottom:80px}@media(max-width:700px){.wa-float{right:12px;bottom:12px;padding:12px}.wa-float .wa-label{display:none}}</style><a class="wa-float" href="https://chat.whatsapp.com/DYNfXhI3alq6x3UfosmEz3" target="_blank" rel="noopener" aria-label="Join our WhatsApp group">💬 <span class="wa-label">WhatsApp Group</span></a>
 <footer>
   <div class="wrap">
     <div class="foot">
@@ -396,7 +396,7 @@ body{padding-left:264px}
       <div class="foot-links">
         <div>
           <h4>Product</h4>
-          <a href="index.html#free-voice">Free Voice</a>
+          <a href="index.html#try-tool">Free Voice</a>
           <a href="generate.html">Generate Voice</a>
           <a href="clone.html">Voice Clone</a>
           <a href="index.html#features">Features</a>
@@ -417,7 +417,7 @@ body{padding-left:264px}
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Moiz Voice Studio. All rights reserved.</span>
+      <span>© <span class="yr">2027</span> Moiz Voice Studio. All rights reserved.<script>document.currentScript.previousElementSibling.textContent=new Date().getFullYear();</script></span>
       <span>Made for creators, everywhere.</span>
     </div>
   </div>

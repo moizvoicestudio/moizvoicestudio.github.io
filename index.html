@@ -9,8 +9,9 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1798344892903976" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moiz Voice Studio — Turn Text Into Natural Voice, In Any Language</title>
-<meta name="description" content="Moiz Voice Studio turns any script into natural voice in 100+ languages — 100% free. Free voice cloning, all voices free and unlimited downloads. No plan, no card.">
+<title>Moiz Voice Studio — Free Voice Generator and Voice Cloning</title>
+<meta name="description" content="Moiz Voice Studio turns scripts into spoken voice in languages available on your device — 100% free. Free voice cloning, available voices free and free downloads. No plan, no card.">
+<link rel="canonical" href="https://moizvoicestudio.github.io/">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +64,6 @@ header{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px);background:rg
 .hero-stats .stat{text-align:center}
 .hero-stats .num{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
 .hero-stats .lbl{color:var(--faint);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
-.ad-slot{max-width:1120px;margin:40px auto;padding:0 24px;clear:both}
 .ad-box{border:1px dashed var(--line);border-radius:12px;padding:14px;min-height:90px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--faint);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.015);overflow:hidden}
 .studio{padding:34px 0 10px}
 .studio-card{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);overflow:hidden}
@@ -259,13 +259,6 @@ body{padding-left:264px}
   .side-nav a .ic{width:auto;font-size:1rem}
 }
 @media(max-width:520px){.sidebar .brand span.brand-name{max-width:150px}}
-/* Corner sticky ad: desktop only, inside the reserved sidebar corner (never covers content/buttons) */
-.corner-ad{margin-top:16px;border:1px dashed var(--line);border-radius:12px;padding:10px 12px 12px;background:rgba(255,255,255,.02);position:relative;flex-shrink:0}
-.corner-ad .ca-label{display:block;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px;padding-right:30px}
-.corner-ad .ca-box{min-height:90px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--faint);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;overflow:hidden}
-.corner-ad .ca-close{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);cursor:pointer;font-size:.85rem;line-height:1}
-.corner-ad .ca-close:hover{color:var(--text)}
-@media(max-width:1024px){.corner-ad{display:none}}
 </style>
 </head>
 <body>
@@ -273,50 +266,56 @@ body{padding-left:264px}
 <aside class="sidebar" aria-label="Main menu">
 <a class="brand" href="index.html"><img src="logo.png" alt="Moiz Voice Studio logo"><span class="brand-name">Moiz Voice Studio<span class="dot">.</span></span></a>
 <div class="side-label">Menu</div>
-<nav class="side-nav"><a href="index.html" class="active"><span class="ic" aria-hidden="true">🏠</span>Home</a><a href="index.html#free-voice"><span class="ic" aria-hidden="true">🎁</span>Free Voice</a><a href="generate.html"><span class="ic" aria-hidden="true">🎙️</span>Generate Voice</a><a href="clone.html"><span class="ic" aria-hidden="true">🧬</span>Voice Clone</a><a href="packages.html"><span class="ic" aria-hidden="true">✨</span>Free Plan</a><a href="blog/"><span class="ic" aria-hidden="true">📝</span>Blog</a></nav>
-<p class="side-note"><strong>Everything is free</strong> — voice cloning, all voices &amp; unlimited downloads. No plan, no card.</p>
-<!-- Corner sticky ad (desktop): small, in the reserved sidebar corner so it never covers
-     content or buttons, with a close button. Paste a manual AdSense display ad unit code
-     inside .ca-box (ad width 300px or less). Hidden on mobile/tablet: AdSense manual sticky
-     ads are desktop-only; for mobile use Auto ads > Overlay formats > Anchor ads instead. -->
-<div class="corner-ad" id="cornerAd" role="complementary" aria-label="Advertisement">
-<span class="ca-label">Advertisement</span>
-<button class="ca-close" id="cornerAdClose" type="button" aria-label="Close advertisement">✕</button>
-<div class="ca-box">Advertisement</div>
-</div>
+<nav class="side-nav"><a href="index.html" class="active"><span class="ic" aria-hidden="true">🏠</span>Home</a><a href="index.html#free-voice"><span class="ic" aria-hidden="true">🎁</span>Free Voice</a><a href="generate.html"><span class="ic" aria-hidden="true">🎙️</span>Generate Voice</a><a href="clone.html"><span class="ic" aria-hidden="true">🧬</span>Voice Clone</a><a href="packages.html"><span class="ic" aria-hidden="true">✨</span>Free Plan</a><a href="languages/"><span class="ic" aria-hidden="true">🌍</span>Languages</a><a href="blog/"><span class="ic" aria-hidden="true">📝</span>Blog</a><a href="about.html"><span class="ic" aria-hidden="true">ℹ️</span>About</a><a href="contact.html"><span class="ic" aria-hidden="true">✉️</span>Contact</a></nav>
+<p class="side-note"><strong>Everything is free</strong> — voice cloning, available voices &amp; free downloads. No plan, no card.</p>
 </aside>
 <main>
   <section class="hero">
     <div class="wrap">
       <span class="pill"><span class="pulse"></span> 100% free — no sign-up, no card, no plan</span>
-      <h1>Turn any script into a <span class="grad">natural human voice</span></h1>
-      <p class="sub">Write it, pick a voice, press play. Moiz Voice Studio narrates your videos, stories and lessons in 100+ languages — and it can speak in <strong>your own cloned voice</strong>. Voice cloning, all voices and unlimited downloads are free.</p>
+      <h1>Turn any script into a <span class="grad">clear spoken voice</span></h1>
+      <p class="sub">Write it, pick a voice, press play. Moiz Voice Studio narrates your videos, stories and lessons in many languages — and it can speak in <strong>your own cloned voice</strong>. Voice cloning, available voices and downloads are free.</p>
       <div class="hero-actions">
 <a class="btn btn-primary" href="generate.html">🎙️ Generate Voice — Free</a>
 <a class="btn btn-ghost" href="clone.html">🧬 Voice Clone</a>
 </div>
 <div class="hero-stats">
-        <div class="stat"><div class="num">100+</div><div class="lbl">Languages</div></div>
+        <div class="stat"><div class="num">Many</div><div class="lbl">Languages*</div></div>
         <div class="stat"><div class="num">Free</div><div class="lbl">Voice cloning</div></div>
-        <div class="stat"><div class="num">Unlimited</div><div class="lbl">Downloads</div></div>
-        <div class="stat"><div class="num">Unlimited</div><div class="lbl">Everything, forever</div></div>
+        <div class="stat"><div class="num">Free</div><div class="lbl">Downloads</div></div>
+        <div class="stat"><div class="num">Rs 0</div><div class="lbl">Free to use</div></div>
       </div>
     </div>
-  </section>
+  <p class="free-note">*Available voices and languages depend on your browser and device.</p></section>
 
+
+  <!-- ================= TOOL FIRST ================= -->
+  <section class="block" id="try-tool"><div class="wrap"><div class="free-voice-card">
+    <h2>Try the voice tool <span class="grad">right now</span></h2>
+    <p class="lead">Type a line, pick a voice available on your device, and press play. No sign-up. For MP3 download, speed and pitch control, open the full generator.</p>
+    <label for="home-text" style="display:block;text-align:left;font-weight:700;margin:18px 0 8px">Your script</label>
+    <textarea id="home-text" style="width:100%;min-height:110px;background:#0d0d14;color:#f5f5f8;border:1px solid #2a2a3a;border-radius:12px;padding:14px;font:inherit">Welcome to Moiz Voice Studio. Write your script, pick a voice, and listen instantly.</textarea>
+    <label for="home-voice" style="display:block;text-align:left;font-weight:700;margin:14px 0 8px">Voice on this device</label>
+    <select id="home-voice" style="width:100%;background:#0d0d14;color:#f5f5f8;border:1px solid #2a2a3a;border-radius:12px;padding:14px;font:inherit;margin-bottom:16px"><option>Loading voices…</option></select>
+    <button class="btn btn-primary" id="home-play" type="button">▶ Play voice</button>
+    <button class="btn btn-ghost" id="home-stop" type="button">Stop</button>
+    <a class="btn btn-ghost" href="generate.html">Open full generator + MP3 download</a>
+    <p class="free-note">Available voices and languages depend on your browser and device. Prefer a language page? <a href="languages/urdu.html">Urdu</a> · <a href="languages/hindi.html">Hindi</a> · <a href="languages/english.html">English</a> · <a href="languages/arabic.html">Arabic</a> · <a href="languages/spanish.html">Spanish</a></p>
+  </div></div></section>
+  <script>var HV=[];function hload(){if(!('speechSynthesis' in window))return;HV=speechSynthesis.getVoices();var s=document.getElementById('home-voice');s.innerHTML=HV.length?HV.map(function(v,i){return '<option value="'+i+'">'+v.name+' ('+v.lang+')</option>'}).join(''):'<option value="">No voices found in this browser</option>'}hload();if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=hload;document.getElementById('home-play').onclick=function(){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(document.getElementById('home-text').value);var i=document.getElementById('home-voice').value;if(HV[i]){u.voice=HV[i];u.lang=HV[i].lang}speechSynthesis.speak(u)};document.getElementById('home-stop').onclick=function(){if('speechSynthesis' in window)speechSynthesis.cancel()};</script>
 
   <!-- ================= FREE VOICE ================= -->
   <section class="block" id="free-voice">
     <div class="wrap">
       <div class="free-voice-card">
         <span class="free-badge">🎁 100% Free</span>
-        <h2>Every voice is <span class="grad">free</span> — unlimited length, unlimited downloads</h2>
-        <p class="lead">Start right now on the website. Write any script, as long as you like, pick any voice in 100+ languages, listen instantly and download the MP3. Voice cloning is free too. No sign-up and no card needed.</p>
+        <h2>Every voice is <span class="grad">free</span> — long scripts in sections, free downloads</h2>
+        <p class="lead">Start right now on the website. Write your script in sections, pick a voice available on your device, listen instantly and download the MP3. Voice cloning is free too. No sign-up and no card needed.</p>
         <div class="free-points">
           <span>✓ Voice cloning free</span>
-          <span>✓ Unlimited downloads</span>
-          <span>✓ All voices free</span>
-          <span>✓ 100+ languages</span>
+          <span>✓ Free downloads</span>
+          <span>✓ Available voices free</span>
+          <span>✓ Many languages*</span>
         </div>
         <a class="btn btn-primary" href="generate.html">🎙️ Generate Voice — Free</a>
         <p class="free-note">No paid plan, no license key and no card. Ads on this site help keep Moiz Voice Studio free for everyone.</p>
@@ -324,22 +323,19 @@ body{padding-left:264px}
     </div>
   </section>
 
-<!-- Advertisement area: kept clearly separated from buttons/content to avoid accidental clicks.
-     Auto ads may fill this space; or paste a manual AdSense ad unit code inside .ad-box. -->
-<div class="ad-slot" role="complementary" aria-label="Advertisement"><div class="ad-box">Advertisement</div></div>
-  <!-- ================= FEATURES ================= -->
+<!-- ================= FEATURES ================= -->
   <section class="block" id="features">
     <div class="wrap">
       <div class="eyebrow">Why creators love it</div>
       <h2 class="title">A full voice studio, right in your browser</h2>
       <p class="lead">Everything you need to voice a video, a story or a lesson — without recording yourself, and without hiring a voice artist.</p>
       <div class="grid grid-3">
-        <div class="card"><div class="icon">🧬</div><h3>Clone your own voice</h3><p>Give a 10–30 second sample and Moiz Voice Studio learns your voice, then narrates full scripts that sound like you — free for everyone.</p></div>
-        <div class="card"><div class="icon">🌍</div><h3>100+ languages</h3><p>Urdu, Hindi, English, Spanish, Arabic and more. One script can become a video for every audience you want to reach.</p></div>
+        <div class="card"><div class="icon">🧬</div><h3>Clone your own voice</h3><p>Give a 10–30 second sample and Moiz Voice Studio learns your voice, then narrates scripts up to 3,000 characters per generation in a voice based on your sample — free for everyone.</p></div>
+        <div class="card"><div class="icon">🌍</div><h3>Many languages*</h3><p>Available voices depend on your browser and device. Many devices include English and may include Urdu, Hindi, Spanish, Arabic and more.</p></div>
         <div class="card"><div class="icon">⚡</div><h3>Ready in seconds</h3><p>No studio, no microphone, no waiting. Paste your script, choose a voice, and listen instantly.</p></div>
         <div class="card"><div class="icon">🎚️</div><h3>Speed &amp; pitch control</h3><p>Slow it down for a calm bedtime story or speed it up for an energetic short. Your voice, your pace.</p></div>
         <div class="card"><div class="icon">🎬</div><h3>Made for creators</h3><p>Faceless channels, horror stories, documentaries, lessons and dubs — if it needs a voice, this makes it.</p></div>
-        <div class="card"><div class="icon">🔒</div><h3>Private by design</h3><p>Your scripts stay yours. Cloned voices stay private and only ever speak what you write.</p></div>
+        <div class="card"><div class="icon">🔒</div><h3>Privacy, explained</h3><p>Read the Privacy Policy to see which services process scripts and cloning samples.</p></div>
       </div>
     </div>
   </section>
@@ -350,32 +346,44 @@ body{padding-left:264px}
       <div class="eyebrow">How it works</div>
       <h2 class="title">From script to voice in three steps</h2>
       <div class="grid grid-3">
-        <div class="card"><div class="step-num">1</div><h3>Write your script</h3><p>Type or paste your script in the voice maker. Your voices can be as long as you like — there is no limit on how many you make.</p></div>
+        <div class="card"><div class="step-num">1</div><h3>Write your script</h3><p>Type or paste your script in the voice maker. Long scripts work best in sections, so each part stays clear and easy to fix.</p></div>
         <div class="card"><div class="step-num">2</div><h3>Pick a voice</h3><p>Choose the language and voice that fits your video, then fine-tune the speed and pitch.</p></div>
-        <div class="card"><div class="step-num">3</div><h3>Press play</h3><p>Listen instantly and download the MP3, free and unlimited. Want it in your own voice? Clone it free.</p></div>
+        <div class="card"><div class="step-num">3</div><h3>Press play</h3><p>Listen instantly and download the MP3, free. Want it in your own voice? Clone it free.</p></div>
       </div>
     </div>
   </section>
+<section class="block" id="languages"><div class="wrap"><div class="eyebrow">Voice by language</div><h2 class="title">Start with your language</h2><p class="lead">Each language page starts with a working voice tool, then honest script and pronunciation guidance for that language. Available voices depend on your browser and device.</p><div class="grid grid-3">
+<div class="card"><h3><a href="languages/urdu.html">Urdu text to speech</a></h3><p>Stories, horror narration and lessons in Urdu script.</p></div>
+<div class="card"><h3><a href="languages/hindi.html">Hindi text to speech</a></h3><p>Funny gaming commentary, horror and kids stories.</p></div>
+<div class="card"><h3><a href="languages/english.html">English text to speech</a></h3><p>Documentaries, lessons and Shorts for international viewers.</p></div>
+<div class="card"><h3><a href="languages/arabic.html">Arabic text to speech</a></h3><p>Stories and lessons, with dialect and diacritics guidance.</p></div>
+<div class="card"><h3><a href="languages/spanish.html">Spanish text to speech</a></h3><p>Sleep stories and history narration at a calm pace.</p></div>
+<div class="card"><h3><a href="languages/">All languages</a></h3><p>How the free tool works and how to choose a lasting voice.</p></div></div></div></section>
+<section class="block" id="guides"><div class="wrap"><div class="eyebrow">Creator guides</div><h2 class="title">Learn before you publish</h2><p class="lead">Practical articles on script writing, YouTube narration, Urdu and Hindi voiceover, and responsible voice cloning.</p><div class="grid grid-3">
+<div class="card"><h3><a href="blog/free-ai-voice-generator.html">Free AI voice generator guide</a></h3><p>How text to speech works and how to write scripts that sound clear and natural.</p></div>
+<div class="card"><h3><a href="blog/voice-cloning-urdu-hindi.html">Urdu and Hindi voice cloning</a></h3><p>Record a clean sample, handle pronunciation and use a cloned voice with consent.</p></div>
+<div class="card"><h3><a href="blog/text-to-speech-for-youtube.html">Text to speech for YouTube</a></h3><p>A scene-based workflow for faceless channels, captions and audience retention.</p></div></div>
+<p class="free-note"><a href="blog/">Read all creator guides →</a></p></div></section>
 <section class="block" id="faq">
     <div class="wrap">
       <div class="eyebrow">FAQ</div>
       <h2 class="title">Questions, answered</h2>
       <div class="faq">
-        <details><summary>Is it really free?</summary><p>Yes — everything is free: voice cloning, all voices, unlimited generation and unlimited downloads. No sign-up, no card, no paid plan and no license key.</p></details>
-        <details><summary>What is included for free?</summary><p>Voice cloning from a 10–30 second sample, all voices in 100+ languages, unlimited script length, speed &amp; pitch control, unlimited MP3 downloads.</p></details>
-        <details><summary>How does voice cloning work?</summary><p>Right here on the website, record or upload a 10–30 second sample of your voice. It builds a private voice model that can then narrate your scripts in your own voice — free, with unlimited downloads.</p></details>
-        <details><summary>Which languages are supported?</summary><p>Over 100 languages, including Urdu, Hindi, English, Spanish and Arabic. All voices are free, right here on the website.</p></details>
+        <details><summary>Is it really free?</summary><p>Yes — everything is free: voice cloning, available voices, free generation and free downloads. No sign-up, no card, no paid plan and no license key.</p></details>
+        <details><summary>What is included for free?</summary><p>Voice cloning from a 10–30 second sample, the available voices, long scripts in sections, speed &amp; pitch control, free MP3 downloads.</p></details>
+        <details><summary>How does voice cloning work?</summary><p>Right here on the website, record or upload a 10–30 second sample of your voice. It creates a temporary voice model that can then narrate your scripts in your own voice — free, with free downloads.</p></details>
+        <details><summary>Which languages are supported?</summary><p>Many languages may be available depending on your browser and device, commonly including English and, on many devices, Urdu, Hindi, Spanish or Arabic. Available voices are free, right here on the website.</p></details>
         <details><summary>Can I use the voices in my YouTube videos?</summary><p>Yes — voices you generate for your own content are yours to publish. Just make sure any voice you clone is your own, or one you have clear permission to use.</p></details>
         <details><summary>Why are there ads on the website?</summary><p>Ads help keep Moiz Voice Studio free for everyone, so there is no paid plan. Every feature stays free whether you click an ad or not.</p></details>
+        <details><summary>Why do I see different voices on my phone and computer?</summary><p>Voices are provided by your browser and device, so each system offers its own list. Generate final audio on one device and keep the same voice for a series.</p></details>
+        <details><summary>How long can my script be?</summary><p>Long scripts work best in sections matched to scenes or chapters. Sections are easier to check, fix and keep in sync. Voice cloning accepts up to 3,000 characters per generation.</p></details>
+        <details><summary>What if a word is pronounced wrong?</summary><p>Test repeated names and terms in one short line, respell the word as it sounds in the voice script, and keep a pronunciation list for future episodes.</p></details>
+        <details><summary>Who runs Moiz Voice Studio?</summary><p>Moiz Ahmad, a creator who makes faceless videos and dubs. Read the <a href="about.html">About page</a> or use the <a href="contact.html">Contact page</a> to get in touch.</p></details>
       </div>
       <div class="ethics">⚖️ <strong>Please use voices responsibly.</strong> Only clone your own voice, or a voice you have explicit permission to use. Never use Moiz Voice Studio to impersonate another person or to mislead anyone.</div>
     </div>
   </section>
 </main>
-
-<!-- Advertisement area: kept clearly separated from buttons/content to avoid accidental clicks.
-     Auto ads may fill this space; or paste a manual AdSense ad unit code inside .ad-box. -->
-<div class="ad-slot" role="complementary" aria-label="Advertisement"><div class="ad-box">Advertisement</div></div>
 
 <a href="https://chat.whatsapp.com/DYNfXhI3alq6x3UfosmEz3" target="_blank" rel="noopener" aria-label="Join our WhatsApp group" style="position:fixed;right:20px;bottom:104px;z-index:60;background:#25D366;color:#fff;font-weight:700;padding:14px 20px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif">💬 WhatsApp Group</a>
 <footer>
@@ -383,7 +391,7 @@ body{padding-left:264px}
     <div class="foot">
       <div>
         <a class="brand" href="index.html"><img src="logo.png" alt="Moiz Voice Studio logo">Moiz Voice Studio<span class="dot">.</span></a>
-        <p>Natural AI voices and voice cloning for creators — in 100+ languages, right from your browser.</p>
+        <p>Natural AI voices and voice cloning for creators — in many languages, right from your browser.</p>
       </div>
       <div class="foot-links">
         <div>
@@ -399,7 +407,11 @@ body{padding-left:264px}
           <h4>Support</h4>
           <a href="packages.html#faq">FAQ</a>
           <a href="https://chat.whatsapp.com/DYNfXhI3alq6x3UfosmEz3" target="_blank" rel="noopener">WhatsApp Group</a>
-          <a href="mailto:moizahmad1258@gmail.com?subject=Moiz%20Voice%20Studio%20Support">Contact us</a>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="disclaimer.html">Disclaimer</a>
+          <a href="contact.html">Contact us</a>
           <a href="generate.html">Generate a free voice</a>
         </div>
       </div>
@@ -415,10 +427,6 @@ body{padding-left:264px}
 
 
 <script>
-(function(){var ad=document.getElementById("cornerAd");if(!ad)return;
-try{if(sessionStorage.getItem("mvs_corner_ad_closed")==="1"){ad.style.display="none";return;}}catch(e){}
-document.getElementById("cornerAdClose").addEventListener("click",function(){ad.style.display="none";try{sessionStorage.setItem("mvs_corner_ad_closed","1");}catch(e){}});
-})();
 </script>
 </body>
 </html>

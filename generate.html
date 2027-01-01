@@ -538,12 +538,19 @@ body{padding-left:264px}
     progress();
     function next(i){
       if (i >= chunks.length) return Promise.resolve();
-      return fetch(BACKEND_URL + "/api/tts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: chunks[i], voice: voice.id, rate: rate, pitch: pitch }),
-        signal: abortCtrl ? abortCtrl.signal : undefined
-      }).then(function(r){
+      function attempt(tries){
+        return fetch(BACKEND_URL + "/api/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: chunks[i], voice: voice.id, rate: rate, pitch: pitch }),
+          signal: abortCtrl ? abortCtrl.signal : undefined
+        }).catch(function(err){
+          if (tries > 0 && (!err || err.name !== "AbortError"))
+            return new Promise(function(res){ setTimeout(res, 1500); }).then(function(){ return attempt(tries - 1); });
+          throw new Error("Network problem — please check your internet and press Download again.");
+        });
+      }
+      return attempt(2).then(function(r){
         if (!r.ok) return r.json().catch(function(){ return {}; }).then(function(j){
           throw new Error(j.error || ("Voice service error (HTTP " + r.status + ")"));
         });

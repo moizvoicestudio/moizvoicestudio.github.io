@@ -10,7 +10,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Generate Voice Free — Moiz Voice Studio</title>
-<meta name="description" content="Generate voice from a script in languages available on your device — 100% free. Available voices free, long scripts in sections and free MP3 downloads. No plan, no card.">
+<meta name="description" content="Generate voice from a script in Urdu, Hindi, English, Arabic and Spanish — male and female voices, 100% free. Available voices free, long scripts in sections and free MP3 downloads. No plan, no card.">
 <link rel="canonical" href="https://moizvoicestudio.github.io/generate.html">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -262,7 +262,7 @@ body{padding-left:264px}
 <section class="page-hero"><div class="wrap">
 <span class="pill"><span class="pulse"></span> 100% free — free voices &amp; downloads</span>
 <h1>Generate <span class="grad">natural voice</span> from any script</h1>
-<p class="sub">Write your script, pick a voice and language available on your device, press generate, and download MP3s free free — no plan and no card.</p>
+<p class="sub">Write your script, pick a male or female voice, press generate, and download the exact same voice as an MP3 — free, no plan and no card.</p>
 </div></section>
 <section class="studio" id="studio">
     <div class="wrap">
@@ -308,7 +308,7 @@ body{padding-left:264px}
             <button class="btn btn-ghost" id="downloadBtn" type="button">⬇ Download voice (MP3)</button>
           </div>
           <div class="status-line" id="statusLine" role="status"></div>
-          <p class="studio-note">Everything here is free: generate as many voices as you like and download MP3s free. Voice cloning is free too.</p>
+          <p class="studio-note">Everything here is free: generate as many voices as you like and download MP3s free. The MP3 always uses the exact voice you selected above — male stays male, female stays female. Voice cloning is free too.</p>
         </div>
       </div>
     </div>
@@ -321,7 +321,7 @@ body{padding-left:264px}
         <details><summary>Is it really free?</summary><p>Yes — everything is free: voice cloning, available voices, free generation and free downloads. No sign-up, no card, no paid plan and no license key.</p></details>
         <details><summary>What is included for free?</summary><p>Voice cloning from a 10–30 second sample, the available voices, long scripts in sections, speed &amp; pitch control, free MP3 downloads.</p></details>
         <details><summary>How does voice cloning work?</summary><p>Right here on the website, record or upload a 10–30 second sample of your voice. It creates a temporary voice model that can then narrate your scripts in your own voice — free, with free downloads.</p></details>
-        <details><summary>Which languages are supported?</summary><p>Many languages may be available depending on your browser and device, commonly including English and, on many devices, Urdu, Hindi, Spanish or Arabic. Available voices are free, right here on the website.</p></details>
+        <details><summary>Which languages are supported?</summary><p>Urdu, Hindi, English (US and UK), Arabic and Spanish — each with a male and a female voice. The voice you select is the exact voice that plays and downloads. An internet connection is needed to generate the voice.</p></details>
         <details><summary>Can I use the voices in my YouTube videos?</summary><p>Yes — voices you generate for your own content are yours to publish. Just make sure any voice you clone is your own, or one you have clear permission to use.</p></details>
         <details><summary>Why are there ads on the website?</summary><p>Ads help keep Moiz Voice Studio free for everyone, so there is no paid plan. Every feature stays free whether you click an ad or not.</p></details>
       </div>
@@ -417,67 +417,53 @@ body{padding-left:264px}
     });
   }
 
-  /* ---------- voices ---------- */
-  var voices = [];
-  var PREFERRED = ["ur", "hi", "en", "es", "ar"];
-  function langName(code){
-    try { return new Intl.DisplayNames(["en"], {type:"language"}).of(code) || code; }
-    catch(e){ return code; }
+  /* ---------- voices (same voice for play AND download) ----------
+     These are named online voices, not device voices. The old version
+     played a device voice (e.g. a male voice) but downloaded a standard
+     Google voice for the language, which was female — so a male voice
+     saved as female. Now Generate and Download use the exact same
+     generated MP3 for the voice selected here. */
+  var BACKEND_URL = "https://moiz-voice-studio.bebhejeoejsjeheh.workers.dev";
+  var VOICES = [
+    { id: "ur-PK-AsadNeural",        name: "Asad",        gender: "Male",   lang: "ur-PK", group: "Urdu" },
+    { id: "ur-PK-UzmaNeural",        name: "Uzma",        gender: "Female", lang: "ur-PK", group: "Urdu" },
+    { id: "hi-IN-MadhurNeural",      name: "Madhur",      gender: "Male",   lang: "hi-IN", group: "Hindi" },
+    { id: "hi-IN-MadhurNeural",      name: "Vikram",      gender: "Male",   lang: "hi-IN", group: "Hindi", pitchOffset: -18 },
+    { id: "hi-IN-SwaraNeural",       name: "Swara",       gender: "Female", lang: "hi-IN", group: "Hindi" },
+    { id: "hi-IN-SwaraNeural",       name: "Priya",       gender: "Female", lang: "hi-IN", group: "Hindi", pitchOffset: 12 },
+    { id: "en-US-GuyNeural",         name: "Guy",         gender: "Male",   lang: "en-US", group: "English (US)" },
+    { id: "en-US-AriaNeural",        name: "Aria",        gender: "Female", lang: "en-US", group: "English (US)" },
+    { id: "en-US-ChristopherNeural", name: "Christopher", gender: "Male",   lang: "en-US", group: "English (US)" },
+    { id: "en-US-JennyNeural",       name: "Jenny",       gender: "Female", lang: "en-US", group: "English (US)" },
+    { id: "en-GB-RyanNeural",        name: "Ryan",        gender: "Male",   lang: "en-GB", group: "English (UK)" },
+    { id: "en-GB-SoniaNeural",       name: "Sonia",       gender: "Female", lang: "en-GB", group: "English (UK)" },
+    { id: "ar-SA-HamedNeural",       name: "Hamed",       gender: "Male",   lang: "ar-SA", group: "Arabic" },
+    { id: "ar-SA-ZariyahNeural",     name: "Zariyah",     gender: "Female", lang: "ar-SA", group: "Arabic" },
+    { id: "es-ES-AlvaroNeural",      name: "Alvaro",      gender: "Male",   lang: "es-ES", group: "Spanish" },
+    { id: "es-ES-ElviraNeural",      name: "Elvira",      gender: "Female", lang: "es-ES", group: "Spanish" },
+    { id: "es-MX-JorgeNeural",       name: "Jorge",       gender: "Male",   lang: "es-MX", group: "Spanish (Mexico)" },
+    { id: "es-MX-DaliaNeural",       name: "Dalia",       gender: "Female", lang: "es-MX", group: "Spanish (Mexico)" }
+  ];
+  function selectedVoice(){
+    return VOICES.filter(function(v){ return v.id === voiceEl.value; })[0] || VOICES[0];
   }
-  var voiceLoadTimer = null;
-  function showNoVoices(){
-    voiceEl.innerHTML = "<option value=''>No voices found in this browser</option>";
-    setStatus("No voice is available in this browser right now. Try Chrome, Edge, or Safari, or add a voice in your device speech settings.", true);
-  }
-  function loadVoices(){
-    voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
-    if (!voices.length){
-      // Voices often arrive a moment after page load; only show the
-      // "no voices" message if the list is still empty after a short wait.
-      if (!voiceLoadTimer){
-        voiceLoadTimer = setTimeout(function(){
-          voiceLoadTimer = null;
-          if (window.speechSynthesis && speechSynthesis.getVoices().length) loadVoices();
-          else showNoVoices();
-        }, 1500);
-      }
-      return;
-    }
-    var groups = {};
-    voices.forEach(function(v, i){
-      var base = (v.lang || "und").split("-")[0].toLowerCase();
-      (groups[base] = groups[base] || []).push(i);
-    });
-    var order = Object.keys(groups).sort(function(a, b){
-      var pa = PREFERRED.indexOf(a), pb = PREFERRED.indexOf(b);
-      if (pa !== -1 || pb !== -1) return (pa === -1 ? 99 : pa) - (pb === -1 ? 99 : pb);
-      return langName(a).localeCompare(langName(b));
-    });
+  (function populateVoices(){
     voiceEl.innerHTML = "";
-    order.forEach(function(base){
-      var og = document.createElement("optgroup");
-      og.label = langName(base);
-      groups[base].forEach(function(i){
-        var v = voices[i];
-        var opt = document.createElement("option");
-        opt.value = String(i);
-        opt.textContent = v.name + " (" + v.lang + ")";
-        og.appendChild(opt);
-      });
-      voiceEl.appendChild(og);
+    var groups = {};
+    VOICES.forEach(function(v){
+      if (!groups[v.group]){
+        var og = document.createElement("optgroup");
+        og.label = v.group;
+        groups[v.group] = og;
+        voiceEl.appendChild(og);
+      }
+      var opt = document.createElement("option");
+      opt.value = v.id;
+      opt.textContent = v.name + " — " + v.gender + " (" + v.lang + ")";
+      groups[v.group].appendChild(opt);
     });
-    // sensible default: first English voice, else first voice
-    var def = voices.findIndex(function(v){ return /^en/i.test(v.lang); });
-    voiceEl.value = String(def >= 0 ? def : 0);
-    if (!speaking) setStatus("");
-  }
-  if (window.speechSynthesis){
-    loadVoices();
-    speechSynthesis.onvoiceschanged = loadVoices;
-  } else {
-    voiceEl.innerHTML = "<option value=''>Voice not supported in this browser</option>";
-    setStatus("Voice generation is not supported in this browser. Try Chrome, Edge, or Safari.", true);
-  }
+    voiceEl.value = "en-US-AriaNeural";
+  })();
 
   /* ---------- character counter ---------- */
   function renderCount(){
@@ -495,7 +481,10 @@ body{padding-left:264px}
   };
   document.querySelectorAll("[data-sample]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      scriptEl.value = SAMPLES[btn.getAttribute("data-sample")] || "";
+      var sampleLang = btn.getAttribute("data-sample");
+      scriptEl.value = SAMPLES[sampleLang] || "";
+      var match = VOICES.filter(function(v){ return v.lang.split("-")[0] === sampleLang; })[0];
+      if (match) voiceEl.value = match.id;
       renderCount(); scriptEl.focus();
     });
   });
@@ -504,151 +493,146 @@ body{padding-left:264px}
   speedEl.addEventListener("input", function(){ speedVal.textContent = Number(speedEl.value).toFixed(2) + "×"; });
   pitchEl.addEventListener("input", function(){ pitchVal.textContent = Number(pitchEl.value).toFixed(2); });
 
-  /* ---------- speech ---------- */
+  /* ---------- speech: generate once, play and download the same MP3 ---------- */
   function setStatus(msg, isErr){
     statusEl.textContent = msg || "";
     statusEl.className = "status-line" + (isErr ? " err" : "");
   }
-  function splitChunks(text){
-    var parts = text.match(/[^.!?\n]+[.!?]*\s*/g) || [text];
-    var chunks = [], cur = "";
-    parts.forEach(function(p){
-      if ((cur + p).length > 220 && cur){ chunks.push(cur); cur = p; }
-      else cur += p;
-    });
-    if (cur.trim()) chunks.push(cur);
-    return chunks;
-  }
-
-  var speaking = false;
-  function finishSpeaking(completed){
-    speaking = false;
-    waveStop();
-    stopBtn.disabled = true;
-    renderFreeMeter();
-    if (completed){
-      setStatus("Done! Generate another voice or download the MP3 \u2014 it is all free.");
-    }
-  }
-
-  playBtn.addEventListener("click", function(){
-    if (speaking) return;
-    var text = scriptEl.value.trim();
-    if (!text){ setStatus("Please write a script first.", true); scriptEl.focus(); return; }
-    if (text.length > MAX_CHARS){
-      setStatus("Script is too long for one generation. Please split it into parts.", true);
-      return;
-    }
-    if (!window.speechSynthesis){
-      setStatus("Voice generation needs Chrome or Edge. Please open this page there.", true);
-      return;
-    }
-    if (!voices.length){
-      loadVoices();
-      if (!voices.length){ showNoVoices(); return; }
-    }
-
-    var voice = voices[Number(voiceEl.value)] || null;
-    var chunks = splitChunks(text);
-    var idx = 0;
-
-    speaking = true;
-    stopBtn.disabled = false;
-    playBtn.disabled = true;
-    setStatus("Generating your voice…");
-    waveStart();
-    speechSynthesis.cancel();
-
-    function speakNext(){
-      if (!speaking) return;
-      if (idx >= chunks.length){
-        playBtn.disabled = false;
-        finishSpeaking(true);
-        return;
-      }
-      var u = new SpeechSynthesisUtterance(chunks[idx++]);
-      if (voice){ u.voice = voice; u.lang = voice.lang; }
-      u.rate = Number(speedEl.value);
-      u.pitch = Number(pitchEl.value);
-      u.onstart = function(){
-        setStatus("Speaking… press Stop anytime.");
-      };
-      u.onend = speakNext;
-      u.onerror = function(e){
-        if (e.error === "interrupted" || e.error === "canceled") return;
-        playBtn.disabled = false;
-        setStatus("Something went wrong with that voice. Please try another voice.", true);
-        finishSpeaking(false);
-      };
-      speechSynthesis.speak(u);
-    }
-    speakNext();
-  });
-
-  stopBtn.addEventListener("click", function(){
-    if (!speaking) return;
-    speaking = false;
-    if (window.speechSynthesis) speechSynthesis.cancel();
-    playBtn.disabled = false;
-    setStatus("Stopped.");
-    finishSpeaking(false);
-  });
-
-  /* ---------- MP3 download (standard voice for selected language) ---------- */
-  var downloadBtn = document.getElementById("downloadBtn");
   function ttsChunks(text){
     var parts = text.match(/[^.!?\n]+[.!?]*\s*/g) || [text], out = [], cur = "";
     parts.forEach(function(part){
-      while (part.length > 180){ if (cur){ out.push(cur); cur=""; } out.push(part.slice(0,180)); part = part.slice(180); }
-      if ((cur + part).length > 180 && cur){ out.push(cur); cur = part; } else cur += part;
+      while (part.length > 800){ if (cur){ out.push(cur); cur = ""; } out.push(part.slice(0, 800)); part = part.slice(800); }
+      if ((cur + part).length > 800 && cur){ out.push(cur); cur = part; } else cur += part;
     });
     if (cur.trim()) out.push(cur);
     return out;
   }
-  function fetchMp3Part(text, lang){
-    return fetch("https://api.soundoftext.com/sounds", {method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({engine:"Google", data:{text:text, voice:lang}})})
-      .then(function(r){ return r.json(); })
-      .then(function(j){
-        if (!j.success || !j.id) throw new Error("tts");
-        var tries = 0;
-        function poll(){
-          return fetch("https://api.soundoftext.com/sounds/" + j.id).then(function(r){ return r.json(); }).then(function(st){
-            if (st.status === "Done" && st.location) return st.location;
-            if (++tries > 30) throw new Error("tts-timeout");
-            return new Promise(function(res){ setTimeout(res, 1000); }).then(poll);
-          });
-        }
-        return poll();
-      });
+
+  var busy = false;          // generating or playing
+  var currentAudio = null;   // Audio element while playing
+  var abortCtrl = null;      // cancels generation fetches on Stop
+  var cacheKey = "", cacheBlob = null;  // last generated MP3 (exact voice)
+
+  function finishBusy(){
+    busy = false;
+    waveStop();
+    stopBtn.disabled = true;
+    playBtn.disabled = false;
+    downloadBtn.disabled = false;
+    renderFreeMeter();
   }
-  downloadBtn.addEventListener("click", function(){
+
+  function generateMp3(text, voice){
+    var key = [voice.name, voice.id, speedEl.value, pitchEl.value, text].join("|");
+    if (cacheBlob && cacheKey === key) return Promise.resolve(cacheBlob);
+    var chunks = ttsChunks(text), blobs = [];
+    var rate = Math.round((Number(speedEl.value) - 1) * 100);
+    var pitch = Math.round((Number(pitchEl.value) - 1) * 50) + (voice.pitchOffset || 0);
+    abortCtrl = ("AbortController" in window) ? new AbortController() : null;
+    var totalChars = chunks.reduce(function(n,c){ return n + c.length; }, 0) || 1;
+    var doneChars = 0;
+    function progress(){
+      var pct = Math.min(100, Math.round(doneChars / totalChars * 100));
+      setStatus("Generating " + voice.name + " (" + voice.gender + ") voice… " + pct + "% downloaded");
+    }
+    progress();
+    function next(i){
+      if (i >= chunks.length) return Promise.resolve();
+      return fetch(BACKEND_URL + "/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: chunks[i], voice: voice.id, rate: rate, pitch: pitch }),
+        signal: abortCtrl ? abortCtrl.signal : undefined
+      }).then(function(r){
+        if (!r.ok) return r.json().catch(function(){ return {}; }).then(function(j){
+          throw new Error(j.error || ("Voice service error (HTTP " + r.status + ")"));
+        });
+        return r.blob();
+      }).then(function(blob){
+        if (!blob.size) throw new Error("The voice service returned empty audio. Please try again.");
+        blobs.push(blob);
+        doneChars += chunks[i].length;
+        progress();
+        return next(i + 1);
+      });
+    }
+    return next(0).then(function(){
+      cacheBlob = new Blob(blobs, { type: "audio/mpeg" });
+      cacheKey = key;
+      return cacheBlob;
+    });
+  }
+
+  function prepare(){
     var text = scriptEl.value.trim();
-    if (!text){ setStatus("Please write a script first, then download.", true); scriptEl.focus(); return; }
-    var voice = voices[Number(voiceEl.value)] || null;
-    var lang = voice ? voice.lang : "en-US";
+    if (!text){ setStatus("Please write a script first.", true); scriptEl.focus(); return null; }
+    if (text.length > MAX_CHARS){
+      setStatus("Script is too long for one generation. Please split it into parts.", true);
+      return null;
+    }
+    return { text: text, voice: selectedVoice() };
+  }
+
+  playBtn.addEventListener("click", function(){
+    if (busy) return;
+    var job = prepare(); if (!job) return;
+    busy = true;
+    playBtn.disabled = true;
     downloadBtn.disabled = true;
-    setStatus("Preparing your MP3 download…");
-    var chunks = ttsChunks(text), locations = [];
-    chunks.reduce(function(chain, chunk){
-      return chain.then(function(){ return fetchMp3Part(chunk, lang); }).then(function(loc){ locations.push(loc); });
-    }, Promise.resolve()).then(function(){
-      return Promise.all(locations.map(function(loc){ return fetch(loc).then(function(r){ if(!r.ok) throw new Error("dl"); return r.blob(); }); }));
-    }).then(function(blobs){
-      var blob = new Blob(blobs, {type:"audio/mpeg"});
+    stopBtn.disabled = false;
+    waveStart();
+    setStatus("Generating " + job.voice.name + " (" + job.voice.gender + ") voice…");
+    generateMp3(job.text, job.voice).then(function(blob){
+      if (!busy) return;  // stopped while generating
+      currentAudio = new Audio(URL.createObjectURL(blob));
+      currentAudio.onended = function(){
+        setStatus("Done! This exact " + job.voice.name + " (" + job.voice.gender + ") voice will download as MP3.");
+        finishBusy();
+      };
+      currentAudio.onerror = function(){
+        setStatus("Could not play the generated voice. Please try again.", true);
+        finishBusy();
+      };
+      setStatus("Playing " + job.voice.name + " (" + job.voice.gender + ")… press Stop anytime.");
+      return currentAudio.play();
+    }).catch(function(err){
+      if (err && err.name === "AbortError"){ setStatus("Stopped."); }
+      else setStatus((err && err.message) || "Something went wrong. Please try again.", true);
+      finishBusy();
+    });
+  });
+
+  stopBtn.addEventListener("click", function(){
+    if (!busy) return;
+    if (abortCtrl) abortCtrl.abort();
+    if (currentAudio){ currentAudio.pause(); currentAudio = null; }
+    busy = false;
+    setStatus("Stopped.");
+    finishBusy();
+  });
+
+  /* ---------- MP3 download: the exact selected voice, never a substitute ---------- */
+  var downloadBtn = document.getElementById("downloadBtn");
+  downloadBtn.addEventListener("click", function(){
+    if (busy) return;
+    var job = prepare(); if (!job) return;
+    busy = true;
+    playBtn.disabled = true;
+    downloadBtn.disabled = true;
+    stopBtn.disabled = false;
+    waveStart();
+    setStatus("Preparing your MP3 in " + job.voice.name + " (" + job.voice.gender + ") voice…");
+    generateMp3(job.text, job.voice).then(function(blob){
       var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "moiz-voice.mp3";
+      a.href = URL.createObjectURL(blob);
+      a.download = "moiz-voice.mp3";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-      setStatus("Downloaded moiz-voice.mp3.");
-    }).catch(function(){
-      if (locations.length){
-        window.open(locations[0], "_blank");
-        setStatus("Your MP3 opened in a new tab — use the player menu to save it.", true);
-      } else {
-        setStatus("Download could not be prepared right now. Please try again in a moment.", true);
-      }
-    }).then(function(){ downloadBtn.disabled = false; });
+      setStatus("Downloaded moiz-voice.mp3 — " + job.voice.name + " (" + job.voice.gender + ") voice, exactly as selected.");
+    }).catch(function(err){
+      if (err && err.name === "AbortError"){ setStatus("Stopped."); }
+      else setStatus((err && err.message) || "Download could not be prepared right now. Please try again in a moment.", true);
+    }).then(finishBusy);
   });
 
   renderCount();
